@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inman Backend</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      color: #333;
+    }
+    header {
+      text-align: center;
+      padding: 20px 0;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 30px;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    .status {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 5px;
+      margin: 20px 0;
+      border-left: 4px solid #28a745;
+    }
+    .endpoints {
+      margin-top: 30px;
+    }
+    .endpoint {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      border-left: 4px solid #007bff;
+    }
+    .method {
+      display: inline-block;
+      padding: 3px 8px;
+      background: #007bff;
+      color: white;
+      border-radius: 3px;
+      font-weight: bold;
+      margin-right: 10px;
+      font-size: 0.9em;
+    }
+    .path {
+      font-family: monospace;
+      font-size: 1.1em;
+    }
+    .description {
+      margin: 10px 0 0 0;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Inman Backend API</h1>
+    <p>Welcome to the Inman backend service</p>
+  </header>
+
+  <div class="status">
+    <strong>Status:</strong> <span id="api-status">Checking...</span>
+  </div>
+
+  <div class="endpoints">
+    <h2>Available Endpoints</h2>
+    
+    <div class="endpoint">
+      <div><span class="method">GET</span> <span class="path">/health</span></div>
+      <p class="description">Health check endpoint to verify the API is running.</p>
+    </div>
+
+    <div class="endpoint">
+      <div><span class="method">POST</span> <span class="path">/api/auth/register</span></div>
+      <p class="description">Register a new user. Requires name, email, and password.</p>
+    </div>
+
+    <div class="endpoint">
+      <div><span class="method">POST</span> <span class="path">/api/auth/login</span></div>
+      <p class="description">Authenticate a user. Requires email and password.</p>
+    </div>
+
+    <div class="endpoint">
+      <div><span class="method">GET</span> <span class="path">/api/auth/me</span></div>
+      <p class="description">Get current user's profile. Requires authentication.</p>
+    </div>
+  </div>
+
+  <script>
+    // Check API status
+    fetch('/health')
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById('api-status').innerHTML = 'API is running and healthy';
+      })
+      .catch(error => {
+        document.getElementById('api-status').innerHTML = 'API is not responding';
+        console.error('Error checking API status:', error);
+      });
+  </script>
+</body>
+</html>
