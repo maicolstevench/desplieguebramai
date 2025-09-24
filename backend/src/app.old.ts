@@ -1,3 +1,6 @@
+// Este archivo ha sido renombrado a app.old.ts para evitar conflictos con app.js
+// Por favor, utiliza app.js que contiene la configuración actualizada de CORS
+
 const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');

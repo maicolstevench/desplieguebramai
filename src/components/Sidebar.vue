@@ -4,7 +4,7 @@
       <img src="@/assets/Logoinmansinfondo.png" alt="Logo" class="logo">
       <h2>Inman</h2>
     </div>
-    
+
     <div class="user-info" v-if="user.fullName">
       <div class="user-avatar">
         <i class="fas fa-user-circle"></i>
@@ -13,18 +13,18 @@
         <p class="user-name">{{ user.fullName }}</p>
       </div>
     </div>
-    
+
     <nav class="sidebar-nav">
       <RouterLink to="/dashboard" class="nav-item">
         <i class="fas fa-home"></i>
         <span>Inicio</span>
       </RouterLink>
-      
+
       <RouterLink to="/profile" class="nav-item active">
         <i class="fas fa-user"></i>
         <span>Perfil</span>
       </RouterLink>
-      
+
       <RouterLink to="/documents" class="nav-item">
         <i class="fas fa-tachometer-alt"></i>
         <span>Dashboard</span>
@@ -59,12 +59,12 @@
         <i class="fas fa-tools"></i>
         <span>Mantenimiento</span>
       </RouterLink>
-      
+
       <RouterLink to="/settings" class="nav-item">
         <i class="fas fa-cog"></i>
         <span>Configuración</span>
       </RouterLink>
-      
+
       <a href="#" class="nav-item logout" @click.prevent="logout">
         <i class="fas fa-sign-out-alt"></i>
         <span>Cerrar sesión</span>
@@ -87,11 +87,11 @@ onMounted(() => {
 });
 
 const logout = () => {
- 
+
   userStore.clearUser();
   localStorage.removeItem('isAuthenticated');
-  
-  
+
+
   router.push('/login');
 };
 </script>
@@ -178,6 +178,32 @@ const logout = () => {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
+  overflow-y: auto;
+  max-height: calc(100vh - 250px); /* Ajusta este valor según sea necesario */
+  padding-right: 0.5rem;
+  margin-right: -0.5rem; /* Compensa el padding para mantener el diseño */
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.sidebar-nav .nav-item:last-child {
+  margin-bottom: 1rem;
 }
 
 .nav-item {

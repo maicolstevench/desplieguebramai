@@ -118,21 +118,51 @@
   
   const handleSubmit = async (): Promise<void> => {
     if (!validateForm()) return;
-  
+
     try {
       isLoading.value = true;
       error.value = '';
       
-      console.log('Datos del registro:', registerForm.value);
+      const form = {
+        name: registerForm.value.name,
+        email: registerForm.value.email,
+        password: registerForm.value.password,
+        username: registerForm.value.username,
+        role: registerForm.value.role
+      };
+
+      console.log('URL de la petición:', 'http://localhost:5000/api/auth/register');
+      console.log('Datos a enviar:', form);
       
-      // Simulación de registro
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      const response = await fetch('http://localhost:5000/api/auth/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(form)
+      });
+
+      console.log('Respuesta del servidor:', response);
+      
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        console.error('Error en la respuesta:', errorData);
+        throw new Error(errorData.msg || 'Error en el registro');
+      }
+
+      const data = await response.json();
+
+      if (data.token) {
+        localStorage.setItem('token', data.token);
+      }
       
       // Redirigir después del registro exitoso
       await router.push('/login');
       
-    } catch (err) {
-      error.value = 'Error en el registro. Por favor, inténtalo de nuevo.';
+    } catch (err: unknown) {
+      error.value = err instanceof Error 
+        ? err.message 
+        : 'Error en el registro. Por favor, inténtalo de nuevo.';
       console.error('Error en el registro:', err);
     } finally {
       isLoading.value = false;

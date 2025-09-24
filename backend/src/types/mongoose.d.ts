@@ -18,7 +18,7 @@ declare global {
   }
 }
 
-// Extender el tipo de Document de Mongoose para incluir métodos personalizados
+
 declare module 'mongoose' {
   interface Document {
     comparePassword(candidatePassword: string): Promise<boolean>;
